@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VirtuEstimate — Remote Collision Estimates & Supplements</title>
+  <meta name="description" content="Apple‑style remote estimating service for body shops. Upload photos or CCC PDFs, get expert estimates & supplements fast." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0b0b0c; /* graphite */
+      --card: #111214; 
+      --muted: #8b8d93;
+      --text: #f5f7fb;
+      --accent: #d0d4db; /* silver */
+      --ring: rgba(255,255,255,.12);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1080px;margin:0 auto;padding:0 24px}
+    .nav{position:sticky;top:0;z-index:50;backdrop-filter:saturate(180%) blur(16px);background:rgba(10,10,12,.6);border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;gap:12px;align-items:center}
+    .brand-mark{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#f5f7fb, #aeb4bf);box-shadow:inset 0 1px 0 rgba(255,255,255,.7), 0 6px 18px rgba(0,0,0,.25)}
+    .brand-name{font-weight:700;letter-spacing:.2px}
+    .nav a{opacity:.9;margin:0 10px}
+    .btn{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.12);padding:12px 16px;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02));box-shadow:var(--shadow)}
+    .btn:hover{transform:translateY(-1px);transition:150ms ease}
+    .btn.primary{border:1px solid rgba(255,255,255,.3);background:linear-gradient(180deg,#ffffff1c,#ffffff0a)}
+    .pill{display:inline-flex;gap:8px;align-items:center;font-size:12px;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05)}
+
+    /* Hero */
+    .hero{padding:72px 0 32px}
+    .hero .grid{display:grid;grid-template-columns:1.2fr .8fr;gap:28px}
+    h1{font-size:44px;line-height:1.08;margin:8px 0 10px;font-weight:800;letter-spacing:-.2px}
+    .lead{font-size:18px;color:var(--accent);max-width:48ch}
+    .card{border:1px solid rgba(255,255,255,.08);background:linear-gradient(180deg,#202126,#121317);padding:24px;border-radius:var(--radius);box-shadow:var(--shadow)}
+    .hero-mock{aspect-ratio:16/10;border-radius:16px;background:radial-gradient(1200px 500px at 20% -20%,rgba(255,255,255,.15),transparent 50%),linear-gradient(160deg,#1b1c20,#101114);border:1px solid rgba(255,255,255,.08);position:relative;overflow:hidden}
+    .mock-bar{position:absolute;top:0;left:0;right:0;height:42px;border-bottom:1px solid rgba(255,255,255,.08);background:linear-gradient(180deg,#ffffff18,#00000000);display:flex;align-items:center;gap:8px;padding:0 12px}
+    .dot{width:10px;height:10px;border-radius:50%;background:#f66}
+    .dot:nth-child(2){background:#fc6}
+    .dot:nth-child(3){background:#6f6}
+    .mock-content{position:absolute;inset:48px 16px 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .mock-card{border:1px solid rgba(255,255,255,.1);background:linear-gradient(180deg,#ffffff0d,#0000);border-radius:12px;padding:12px}
+
+    /* Steps */
+    .section{padding:56px 0}
+    h2{font-size:28px;margin:0 0 18px}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .step{border:1px solid rgba(255,255,255,.08);background:linear-gradient(180deg,#1a1b1f,#111216);padding:22px;border-radius:16px}
+    .step .n{font-weight:800;font-size:12px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+    .step h3{margin:8px 0 6px}
+
+    /* Pricing */
+    .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .price-card{padding:26px}
+    .price{font-size:34px;font-weight:800;margin:8px 0}
+    .features{margin:12px 0 0;padding:0;list-style:none}
+    .features li{display:flex;gap:10px;align-items:flex-start;margin:8px 0;color:var(--accent)}
+
+    /* Dashboard */
+    .owner-wrap{display:grid;grid-template-columns:300px 1fr;gap:16px}
+    .sidebar .item{padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.08);margin-bottom:10px;background:linear-gradient(180deg,#ffffff0a,#0000)}
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:12px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left}
+
+    /* Footer */
+    footer{padding:36px 0;color:var(--muted);border-top:1px solid rgba(255,255,255,.08)}
+
+    /* Responsive */
+    @media (max-width: 960px){
+      .hero .grid{grid-template-columns:1fr}
+      .steps,.pricing{grid-template-columns:1fr}
+      .owner-wrap{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"></div>
+        <div class="brand-name">VirtuEstimate</div>
+      </div>
+      <div>
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#upload" class="btn">Start an Estimate</a>
+        <a href="#/login" id="loginBtn" class="btn primary">Client Login</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero container">
+    <span class="pill">Premium Remote Estimating for Body Shops</span>
+    <div class="grid" style="margin-top:14px">
+      <div>
+        <h1>Expert Collision <span style="opacity:.85">Estimates</span> & <span style="opacity:.85">Supplements</span> — with an Apple‑level finish.</h1>
+        <p class="lead">Upload photos or your CCC PDF. I’ll deliver a clean, defensible estimate or supplement with justifications that get you paid.</p>
+        <div style="display:flex;gap:12px;margin-top:16px">
+          <a class="btn primary" href="#upload">Upload Files</a>
+          <a class="btn" href="#pricing">See Pricing</a>
+        </div>
+        <div style="display:flex;gap:16px;margin-top:18px;color:var(--muted)">
+          <span>• 15+ years estimating</span>
+          <span>• CCC ONE fluent</span>
+          <span>• OEM‑procedure aware</span>
+        </div>
+      </div>
+      <div class="card hero-mock" aria-hidden="true">
+        <div class="mock-bar">
+          <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+          <div style="margin-left:8px;color:var(--muted);font-size:12px">Estimate Preview — QP/Rear Bumper</div>
+        </div>
+        <div class="mock-content">
+          <div class="mock-card">Line 12: Replace rear bumper cover — includes transfer. <span style="color:#9de39d">+ R&I sensors</span></div>
+          <div class="mock-card">Add: Calibrate park assist post‑repair per OEM <span style="color:#9de39d">(+1.0)</span></div>
+          <div class="mock-card">Blend Qtr Panel per P‑Pages <span style="color:#9de39d">(+0.5)</span></div>
+          <div class="mock-card">Justification note: adjacent bracket/sensor mounts require inspection.</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="how" class="section container">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="n">Step 1</div>
+        <h3>Upload</h3>
+        <p>Send photos (all corners, VIN, damages), and PDFs (CCC/Images). Use the secure form below.</p>
+      </div>
+      <div class="step">
+        <div class="n">Step 2</div>
+        <h3>Review & Build</h3>
+        <p>I write or optimize the estimate, add missed ops (blend, R&I, calibrations), and craft justifications.</p>
+      </div>
+      <div class="step">
+        <div class="n">Step 3</div>
+        <h3>Deliver</h3>
+        <p>Get a clean PDF + notes. Optional: editable line‑by‑line supplement wording to paste into CCC.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="section container">
+    <h2>Simple, transparent pricing</h2>
+    <div class="pricing">
+      <div class="card price-card">
+        <div class="pill">Per job</div>
+        <h3>Estimate</h3>
+        <div class="price">$39</div>
+        <ul class="features">
+          <li>✓ Up to 10 photos</li>
+          <li>✓ Initial estimate (no supplement)</li>
+          <li>✓ Delivery same/next business day</li>
+        </ul>
+        <div style="margin-top:14px">
+          <a class="btn primary" href="https://buy.stripe.com/test_XXXX_estimate" target="_blank">Pay & Start</a>
+        </div>
+      </div>
+      <div class="card price-card" style="outline:1px solid rgba(255,255,255,.18)">
+        <div class="pill">Most Popular</div>
+        <h3>Supplement</h3>
+        <div class="price">$59</div>
+        <ul class="features">
+          <li>✓ Upload your CCC PDF</li>
+          <li>✓ Missed ops, OEM notes, justifications</li>
+          <li>✓ Ready‑to‑paste supplement text</li>
+        </ul>
+        <div style="margin-top:14px">
+          <a class="btn primary" href="https://buy.stripe.com/test_XXXX_supplement" target="_blank">Pay & Start</a>
+        </div>
+      </div>
+      <div class="card price-card">
+        <div class="pill">For busy shops</div>
+        <h3>Monthly</h3>
+        <div class="price">$899</div>
+        <ul class="features">
+          <li>✓ Up to 12 jobs / month</li>
+          <li>✓ Priority 24h turnaround</li>
+          <li>✓ Shared dashboard access</li>
+        </ul>
+        <div style="margin-top:14px">
+          <a class="btn" href="#/contact">Talk to sales</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="upload" class="section container">
+    <h2>Secure upload</h2>
+    <div class="card" style="display:grid;grid-template-columns:1.1fr .9fr;gap:18px">
+      <div>
+        <p class="lead" style="margin:0 0 8px">Use the form to submit your job. After payment, your files are matched automatically.</p>
+        <ol style="margin:0 0 12px 18px;color:var(--accent)">
+          <li>Click a <strong>Pay & Start</strong> button above.</li>
+          <li>Return here and press <strong>Open Upload Form</strong>.</li>
+          <li>Drop photos/PDFs. You’ll get an email confirmation.</li>
+        </ol>
+        <a class="btn primary" id="openForm">Open Upload Form</a>
+        <p style="margin-top:10px;color:var(--muted);font-size:13px">Replace this with your own Typeform/Tally/Fillout link in <code>openFormUrl</code>.</p>
+      </div>
+      <div class="card" style="background:linear-gradient(180deg,#1e2026,#13151a)">
+        <h3 style="margin-top:0">What to include</h3>
+        <ul class="features">
+          <li>✓ VIN, mileage, license plate</li>
+          <li>✓ 12+ photos (angles, close‑ups)</li>
+          <li>✓ CCC PDF (if supplement)</li>
+          <li>✓ Notes: prior damage, DRP constraints</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section container">
+    <h2>FAQ</h2>
+    <div class="card">
+      <details open>
+        <summary>How fast is turnaround?</summary>
+        <p>Same or next business day for most jobs. Priority available for monthly clients.</p>
+      </details>
+      <details>
+        <summary>Do you handle OEM procedure lookups?</summary>
+        <p>Yes—where applicable I cite OEM‑required steps (e.g., calibrations) and include wording you can paste into CCC.</p>
+      </details>
+      <details>
+        <summary>Can you submit supplements to insurers?</summary>
+        <p>I provide line‑by‑line text and justifications; your shop submits via your DRP/insurer portal to stay compliant.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- OWNER DASHBOARD (client-side mocked) -->
+  <section id="owner" class="section container" style="display:none">
+    <div class="owner-wrap">
+      <div class="sidebar">
+        <div class="item"><strong>Owner</strong><div id="ownerEmail" style="color:var(--muted);font-size:12px"></div></div>
+        <div class="item"><button class="btn" id="newJob">Add Test Job</button></div>
+        <div class="item"><button class="btn" id="signOut">Sign out</button></div>
+      </div>
+      <div class="card">
+        <h2 style="margin-top:0">Jobs</h2>
+        <table>
+          <thead><tr><th>ID</th><th>Shop</th><th>Type</th><th>Status</th><th>Updated</th></tr></thead>
+          <tbody id="jobsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <div>© <span id="year"></span> VirtuEstimate. Designed with care.</div>
+      <div style="opacity:.8">Owner login: <a href="#/owner" style="text-decoration:underline">#/owner</a></div>
+    </div>
+  </footer>
+
+  <script>
+    // ---------- CONFIG: swap these with your live links ----------
+    const openFormUrl = "https://tally.so/r/your-upload-form"; // Replace with your Tally/Typeform/Fillout link
+    // Stripe Payment Links already embedded above (replace test URLs)
+
+    // ---------- Smooth hash routing ----------
+    const ownerSection = document.getElementById('owner');
+    const openFormBtn = document.getElementById('openForm');
+    const loginBtn = document.getElementById('loginBtn');
+    const yearEl = document.getElementById('year');
+    yearEl.textContent = new Date().getFullYear();
+
+    if (openFormBtn) openFormBtn.addEventListener('click', ()=> window.open(openFormUrl, '_blank'));
+
+    function renderRoute(){
+      const hash = location.hash;
+      if(hash === '#/owner'){
+        gateOwner();
+      } else if (hash === '#/login'){
+        fakeLogin();
+      } else {
+        ownerSection.style.display = 'none';
+      }
+    }
+
+    window.addEventListener('hashchange', renderRoute);
+    window.addEventListener('load', renderRoute);
+
+    // ---------- Owner gate (lightweight placeholder; replace with real auth later) ----------
+    const ownerEmailEl = document.getElementById('ownerEmail');
+    const jobsBody = document.getElementById('jobsBody');
+    const newJobBtn = document.getElementById('newJob');
+    const signOutBtn = document.getElementById('signOut');
+
+    function gateOwner(){
+      const authed = localStorage.getItem('ve_owner_authed') === '1';
+      if(!authed){
+        const pwd = prompt('Owner access — enter passcode');
+        if(pwd !== 'estimateboss'){
+          alert('Access denied');
+          location.hash = '';
+          return;
+        }
+        localStorage.setItem('ve_owner_authed','1');
+      }
+      ownerSection.style.display = '';
+      ownerEmailEl.textContent = 'owner@virtuexample.com';
+      renderJobs();
+    }
+
+    function fakeLogin(){
+      alert('Client portal coming soon. For now, submit via the Upload Form.');
+      location.hash = '';
+    }
+
+    const sampleShops = ['Ace Collision','Metro Auto Body','Nescar Garage','Prime Coachworks'];
+    function renderJobs(){
+      const jobs = JSON.parse(localStorage.getItem('ve_jobs')||'[]');
+      jobsBody.innerHTML = jobs.map(j => `<tr><td>${j.id}</td><td>${j.shop}</td><td>${j.type}</td><td>${j.status}</td><td>${j.updated}</td></tr>`).join('');
+    }
+
+    function addJob(){
+      const jobs = JSON.parse(localStorage.getItem('ve_jobs')||'[]');
+      const id = 'VE' + String(Math.floor(Math.random()*99999)).padStart(5,'0');
+      const job = {id, shop: sampleShops[Math.floor(Math.random()*sampleShops.length)], type: Math.random()>.5?'Estimate':'Supplement', status: 'In Review', updated: new Date().toLocaleString()};
+      jobs.unshift(job);
+      localStorage.setItem('ve_jobs', JSON.stringify(jobs));
+      renderJobs();
+    }
+
+    if(newJobBtn) newJobBtn.addEventListener('click', addJob);
+    if(signOutBtn) signOutBtn.addEventListener('click', ()=>{ localStorage.removeItem('ve_owner_authed'); location.hash=''; });
+  </script>
+</body>
+</html>
